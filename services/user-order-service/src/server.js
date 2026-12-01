@@ -26,9 +26,6 @@ app.use("/api/orders", orderRoutes);
 
 const PORT = process.env.PORT || 5001;
 
-/**
- * Connects MongoDB and RabbitMQ before starting the HTTP server.
- */
 const startServer = async () => {
   try {
     await connectDB();

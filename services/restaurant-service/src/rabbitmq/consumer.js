@@ -1,8 +1,5 @@
 const { getChannel, QUEUE } = require("./connection");
 
-/**
- * Starts consuming order lifecycle events from the RabbitMQ order_events queue.
- */
 const startConsumer = () => {
   const channel = getChannel();
 

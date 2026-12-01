@@ -1,8 +1,5 @@
 const jwt = require("jsonwebtoken");
 
-/**
- * Express middleware that verifies a Bearer JWT token and sets req.user.
- */
 const auth = (req, res, next) => {
   const authHeader = req.headers.authorization;
 

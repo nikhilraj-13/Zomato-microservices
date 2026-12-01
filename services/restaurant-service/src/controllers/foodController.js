@@ -1,9 +1,6 @@
 const Restaurant = require("../models/Restaurant");
 const Food = require("../models/Food");
 
-/**
- * Adds a new food item to a restaurant menu.
- */
 const createFood = async (req, res) => {
   try {
     const { restaurantId } = req.params;
@@ -41,9 +38,6 @@ const createFood = async (req, res) => {
   }
 };
 
-/**
- * Lists all food items for a given restaurant.
- */
 const getFoods = async (req, res) => {
   try {
     const foods = await Food.find({

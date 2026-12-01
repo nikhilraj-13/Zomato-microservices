@@ -1,8 +1,5 @@
 const { getChannel, QUEUE } = require("./connection");
 
-/**
- * Publishes an order lifecycle event to RabbitMQ when connected.
- */
 const publishOrderEvent = (event) => {
   const channel = getChannel();
 

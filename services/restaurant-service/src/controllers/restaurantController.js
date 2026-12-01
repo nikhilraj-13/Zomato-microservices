@@ -1,8 +1,5 @@
 const Restaurant = require("../models/Restaurant");
 
-/**
- * Creates a new restaurant.
- */
 const createRestaurant = async (req, res) => {
   try {
     const { name, address } = req.body || {};
@@ -30,9 +27,6 @@ const createRestaurant = async (req, res) => {
   }
 };
 
-/**
- * Lists all restaurants sorted by newest first.
- */
 const getRestaurants = async (req, res) => {
   try {
     const restaurants = await Restaurant.find().sort({
@@ -50,9 +44,6 @@ const getRestaurants = async (req, res) => {
   }
 };
 
-/**
- * Fetches a single restaurant by ID.
- */
 const getRestaurantById = async (req, res) => {
   try {
     const restaurant = await Restaurant.findById(req.params.id);

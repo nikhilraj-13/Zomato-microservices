@@ -27,9 +27,6 @@ app.use("/api/restaurants", foodRoutes);
 
 const PORT = process.env.PORT || 5002;
 
-/**
- * Connects MongoDB and RabbitMQ, starts the order event consumer, and starts HTTP server.
- */
 const startServer = async () => {
   try {
     await connectDB();

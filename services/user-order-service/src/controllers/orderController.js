@@ -2,9 +2,6 @@ const mongoose = require("mongoose");
 const Order = require("../models/Order");
 const publishOrderEvent = require("../rabbitmq/publisher");
 
-/**
- * Creates a new order and publishes an order.created event.
- */
 const createOrder = async (req, res) => {
   try {
     const {
@@ -58,9 +55,6 @@ const createOrder = async (req, res) => {
   }
 };
 
-/**
- * Lists all orders belonging to the authenticated user.
- */
 const getOrders = async (req, res) => {
   try {
     const orders = await Order.find({ userId: req.user.id }).sort({
@@ -78,9 +72,6 @@ const getOrders = async (req, res) => {
   }
 };
 
-/**
- * Fetches a single order belonging to the authenticated user.
- */
 const getOrderById = async (req, res) => {
   try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
@@ -111,9 +102,6 @@ const getOrderById = async (req, res) => {
   }
 };
 
-/**
- * Cancels a PLACED order and publishes an order.cancelled event.
- */
 const cancelOrder = async (req, res) => {
   try {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {

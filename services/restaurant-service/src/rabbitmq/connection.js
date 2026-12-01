@@ -4,10 +4,6 @@ let channel = null;
 
 const QUEUE = "order_events";
 
-/**
- * Connects to RabbitMQ and asserts the durable order_events queue.
- * Logs a warning and leaves channel null if RabbitMQ is unavailable.
- */
 const connectRabbitMQ = async () => {
   try {
     const connection = await amqp.connect(process.env.RABBITMQ_URL);
@@ -27,9 +23,6 @@ const connectRabbitMQ = async () => {
   }
 };
 
-/**
- * Returns the active RabbitMQ channel, or null if not connected.
- */
 const getChannel = () => channel;
 
 module.exports = {

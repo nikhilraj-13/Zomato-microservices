@@ -15,10 +15,6 @@ app.get("/health", (req, res) => {
   });
 });
 
-/**
- * Creates a proxy middleware that preserves the full original request path
- * because Express strips the mount prefix from req.url.
- */
 const createServiceProxy = (target) =>
   createProxyMiddleware({
     target,
